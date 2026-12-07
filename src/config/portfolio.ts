@@ -219,8 +219,8 @@ export const PORTFOLIO_CONFIG = {
         },
         {
           label: 'The Kitchen',
-          caption: 'Meal database search, saved favorites, daily food log, and hydration tracking.',
-          src: '/assets/projects/fitquest_kitchen.png',
+          caption: 'Food database search, saved favorites, and interactive daily hydration tracking.',
+          src: '/assets/aistudio/image_e9714080.png',
           fit: 'contain',
           tone: 'dark',
         },
