@@ -8,14 +8,14 @@ export function Interests() {
   return (
     <section
       id="interests"
-      className="relative py-24 sm:py-32 bg-[#08080C] border-t border-white/[0.06]"
+      className="relative py-14 sm:py-24 lg:py-32 bg-[#08080C] border-t border-white/[0.06] overflow-hidden"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] top-1/3 w-[380px] h-[380px] rounded-full bg-[#FF793F]/[0.06] blur-[150px]"
+        className="pointer-events-none absolute right-[10%] top-1/3 w-[260px] sm:w-[380px] h-[260px] sm:h-[380px] rounded-full bg-[#FF793F]/[0.06] blur-[110px] sm:blur-[150px]"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         <SectionHeader
           index="04"
           label="Areas of Interest"
@@ -24,7 +24,7 @@ export function Interests() {
           subtitle="Core engineering domains where I invest time architecting scalable software and applied machine learning systems."
         />
 
-        <div className="mt-14 border-y border-[#8B5CF6]/20 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#8B5CF6]/20 bg-[#101016]/60">
+        <div className="mt-8 sm:mt-14 border-y border-[#8B5CF6]/20 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#8B5CF6]/20 bg-[#101016]/60">
           {interests.map((interest, idx) => (
             <motion.div
               key={interest.id}
@@ -32,31 +32,31 @@ export function Interests() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 sm:p-12 flex flex-col justify-between"
+              className="p-5 sm:p-10 lg:p-12 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-4 mb-8">
+                <div className="flex items-center justify-between gap-4 mb-5 sm:mb-8">
                   <span className="font-mono text-xs text-[#FF793F] tabular-nums">
                     0{idx + 1}
                   </span>
-                  <div className="w-28 h-14">
+                  <div className="w-20 h-10 sm:w-28 sm:h-14">
                     {idx === 0 ? <SystemsSchematic /> : <NeuralSchematic />}
                   </div>
                 </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#F5F3FA] tracking-tight">
+                <h3 className="font-display text-xl sm:text-3xl font-semibold text-[#F5F3FA] tracking-tight">
                   {interest.title}
                 </h3>
 
-                <p className="mt-4 text-base text-[#A09CAB] leading-relaxed max-w-lg">
+                <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[#A09CAB] leading-relaxed max-w-lg">
                   {interest.description}
                 </p>
               </div>
 
-              <ul className="mt-8 pt-6 border-t border-white/[0.08] space-y-2.5 text-sm text-[#F5F3FA]/85">
+              <ul className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/[0.08] space-y-2 sm:space-y-2.5 text-[13px] sm:text-sm text-[#F5F3FA]/85">
                 {interest.focusAreas.map((area) => (
-                  <li key={area} className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-[#8B5CF6]">—</span>
+                  <li key={area} className="flex items-baseline gap-2.5 sm:gap-3">
+                    <span className="font-mono text-xs text-[#8B5CF6] shrink-0">—</span>
                     <span>{area}</span>
                   </li>
                 ))}

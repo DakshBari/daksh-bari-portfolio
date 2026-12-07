@@ -47,7 +47,7 @@ export function ProjectShowcase3D({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {/* 3D Perspective Tilt Container */}
       <div
         ref={frameRef}
@@ -62,7 +62,7 @@ export function ProjectShowcase3D({
             ? 'transform 80ms linear'
             : 'transform 400ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
-        className="relative rounded-2xl border border-[#8B5CF6]/25 bg-[#15141C] p-3 sm:p-4 shadow-[0_28px_60px_-20px_rgba(8,8,12,0.95)] will-change-transform"
+        className="relative rounded-2xl border border-[#8B5CF6]/25 bg-[#15141C] p-2.5 sm:p-4 shadow-[0_28px_60px_-20px_rgba(8,8,12,0.95)] will-change-transform"
       >
         {/* Cursor-Following Violet / Orange Ambient Spotlight */}
         {!reducedMotion && (
@@ -77,18 +77,18 @@ export function ProjectShowcase3D({
         )}
 
         {/* Top Bar Inside Product Frame */}
-        <div className="relative z-10 flex items-center justify-between gap-3 pb-3 mb-3 border-b border-white/[0.06]">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#A09CAB]">
-            <span className="text-[#A78BFA]">{title}</span>
-            <span aria-hidden="true" className="text-[#777380]">/</span>
-            <span className="text-[#F5F3FA]">{activeShot.label}</span>
+        <div className="relative z-10 flex items-center justify-between gap-2 pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-white/[0.06]">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 text-[11px] sm:text-xs font-mono text-[#A09CAB]">
+            <span className="text-[#A78BFA] truncate">{title}</span>
+            <span aria-hidden="true" className="text-[#777380] shrink-0">/</span>
+            <span className="text-[#F5F3FA] truncate">{activeShot.label}</span>
           </div>
 
           {onExpand && (
             <button
               type="button"
               onClick={onExpand}
-              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#FF9A5C] hover:text-[#F5F3FA] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded-sm"
+              className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#FF9A5C] hover:text-[#F5F3FA] transition-colors whitespace-nowrap shrink-0 py-1 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded-sm"
             >
               Inspect View
             </button>
@@ -98,7 +98,7 @@ export function ProjectShowcase3D({
         {/* Screenshot Viewport */}
         <div
           onClick={onExpand}
-          className={`relative z-10 aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.07] ${
+          className={`relative z-10 aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.07] ${
             activeShot.tone === 'light' ? 'bg-white' : 'bg-[#09090D]'
           } ${onExpand ? 'cursor-pointer' : ''}`}
         >
@@ -113,7 +113,7 @@ export function ProjectShowcase3D({
               }
               className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 activeShot.fit === 'contain'
-                  ? 'object-contain p-2 sm:p-3'
+                  ? 'object-contain p-1 sm:p-3'
                   : 'object-cover object-top group-hover:scale-[1.02]'
               }`}
             />
@@ -128,7 +128,7 @@ export function ProjectShowcase3D({
         </div>
 
         {/* Caption Bar */}
-        <p className="relative z-10 mt-3 text-xs text-[#A09CAB] leading-relaxed">
+        <p className="relative z-10 mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#A09CAB] leading-relaxed">
           {activeShot.caption}
         </p>
       </div>
@@ -138,7 +138,7 @@ export function ProjectShowcase3D({
         <div
           role="tablist"
           aria-label={`${title} product screens`}
-          className="flex flex-wrap gap-2"
+          className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1"
         >
           {screenshots.map((shot, idx) => {
             const isActive = idx === activeIndex;
@@ -149,7 +149,7 @@ export function ProjectShowcase3D({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectIndex(idx)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
+                className={`px-3.5 min-h-[38px] sm:min-h-[34px] py-1.5 rounded-lg text-xs font-medium border transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
                   isActive
                     ? 'bg-[#8B5CF6]/20 text-[#F5F3FA] border-[#8B5CF6]/60'
                     : 'bg-[#101016] text-[#A09CAB] border-white/[0.08] hover:text-[#F5F3FA] hover:border-[#8B5CF6]/35'

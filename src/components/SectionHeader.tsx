@@ -31,18 +31,18 @@ export function SectionHeader({
 
   return (
     <div className="max-w-4xl">
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
         <span className="font-mono text-xs text-[#FF793F] tabular-nums">{index}</span>
-        <span aria-hidden="true" className="w-7 h-px bg-[#8B5CF6]/45" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A09CAB]">
+        <span aria-hidden="true" className="w-6 sm:w-7 h-px bg-[#8B5CF6]/45" />
+        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#A09CAB]">
           {label}
         </span>
       </div>
-      <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F5F3FA] leading-[1.08]">
+      <h2 className="font-display text-[1.75rem] sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#F5F3FA] leading-[1.1]">
         {renderTitle()}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base sm:text-lg text-[#A09CAB] leading-relaxed max-w-2xl">
+        <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#A09CAB] leading-relaxed max-w-2xl">
           {subtitle}
         </p>
       )}
