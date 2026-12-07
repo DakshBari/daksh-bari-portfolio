@@ -5,19 +5,13 @@ import {
   Check,
   Code2,
   Copy,
-  FileText,
   Github,
   Linkedin,
   Mail,
 } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../config/portfolio';
 
-interface ContactProps {
-  onResumeClick: () => void;
-  resumeNotice: string | null;
-}
-
-export function Contact({ onResumeClick, resumeNotice }: ContactProps) {
+export function Contact() {
   const { contact, socials, profile } = PORTFOLIO_CONFIG;
   const [copied, setCopied] = useState(false);
 
@@ -116,15 +110,6 @@ export function Contact({ onResumeClick, resumeNotice }: ContactProps) {
                   </>
                 )}
               </button>
-
-              <button
-                type="button"
-                onClick={onResumeClick}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#8B5CF6]/35 bg-[#15141C] text-[#F5F3FA] font-medium text-sm hover:border-[#FF793F] hover:text-[#FF9A5C] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
-              >
-                <FileText className="w-4 h-4 text-[#FF793F]" />
-                <span>Resume</span>
-              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-7 text-sm text-[#A09CAB]">
@@ -162,12 +147,6 @@ export function Contact({ onResumeClick, resumeNotice }: ContactProps) {
               </a>
             </div>
           </div>
-
-          {resumeNotice && (
-            <p role="status" className="mt-4 text-xs sm:text-sm text-[#FF9A5C]">
-              {resumeNotice}
-            </p>
-          )}
         </motion.div>
 
         {/* Minimal Footer */}

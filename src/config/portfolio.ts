@@ -3,7 +3,6 @@ export interface SocialLinks {
   linkedin: string;
   leetcode: string;
   email: string;
-  resumeUrl: string;
 }
 
 export interface SkillCategory {
@@ -84,8 +83,6 @@ export const PORTFOLIO_CONFIG = {
     linkedin: 'https://www.linkedin.com/in/daksh-bari-131172396/',
     leetcode: 'https://leetcode.com/u/dakshb2211/',
     email: 'dakshb2211@gmail.com',
-    // Set this to a hosted PDF URL (e.g. '/resume.pdf' or Google Drive link) when ready.
-    resumeUrl: '',
   } satisfies SocialLinks,
   navigation: [
     { label: 'Home', href: '#home' },

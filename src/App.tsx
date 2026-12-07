@@ -1,6 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { MotionConfig } from 'motion/react';
-import { PORTFOLIO_CONFIG } from './config/portfolio';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -17,28 +16,6 @@ const AmbientParticlesCanvas = lazy(
 );
 
 export default function App() {
-  const [resumeNotice, setResumeNotice] = useState<string | null>(null);
-
-  const handleResumeClick = () => {
-    const url = PORTFOLIO_CONFIG.socials.resumeUrl.trim();
-    if (url) {
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.click();
-      return;
-    }
-
-    setResumeNotice(
-      `Resume PDF is configurable via PORTFOLIO_CONFIG.socials.resumeUrl — reach out at ${PORTFOLIO_CONFIG.socials.email} for a direct copy.`
-    );
-    const contactEl = document.querySelector('#contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#08080C] text-[#F5F3FA]">
@@ -53,17 +30,14 @@ export default function App() {
 
         <Navbar />
         <main className="relative z-10">
-          <Hero onResumeClick={handleResumeClick} />
+          <Hero />
           <About />
           <Projects />
           <Skills />
           <Interests />
           <Journey />
           <GitHubActivity />
-          <Contact
-            onResumeClick={handleResumeClick}
-            resumeNotice={resumeNotice}
-          />
+          <Contact />
         </main>
         <ScrollToTop />
       </div>

@@ -3,18 +3,13 @@ import { motion } from 'motion/react';
 import {
   ArrowRight,
   Code2,
-  FileText,
   Github,
   Linkedin,
   Mail,
 } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../config/portfolio';
 
-interface HeroProps {
-  onResumeClick: () => void;
-}
-
-export function Hero({ onResumeClick }: HeroProps) {
+export function Hero() {
   const { profile, socials } = PORTFOLIO_CONFIG;
   const [imageError, setImageError] = useState(false);
 
@@ -145,15 +140,6 @@ export function Hero({ onResumeClick }: HeroProps) {
                 <Mail className="w-4 h-4 text-[#FF793F]" />
                 <span>Email</span>
               </a>
-
-              <button
-                type="button"
-                onClick={onResumeClick}
-                className="nav-underline inline-flex items-center gap-2 text-[#FF9A5C] hover:text-[#F5F3FA] transition-colors whitespace-nowrap shrink-0"
-              >
-                <FileText className="w-4 h-4 text-[#FF793F]" />
-                <span>Resume</span>
-              </button>
             </div>
           </motion.div>
 
